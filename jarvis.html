@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Sexta-Feira</title>
+<title>Jarvis</title>
 <style>
   :root{
     --primary:#22ff9c;
@@ -285,7 +285,7 @@
 
   <div id="boot" class="screen">
     <div class="boot-inner">
-      <div class="brand-name">SEXTA-FEIRA</div>
+      <div class="brand-name">JARVIS</div>
       <div class="grad-line"></div>
       <div class="boot-status">SINCRONIZANDO DADOS...</div>
       <div class="boot-version">v5.0 · REBUILD</div>
@@ -294,7 +294,7 @@
 
   <div id="activation" class="screen hidden">
     <div class="boot-inner">
-      <div class="brand-name">SEXTA-FEIRA</div>
+      <div class="brand-name">JARVIS</div>
       <div class="grad-line"></div>
       <button id="activateBtn" class="activate-btn">► ATIVAR SISTEMA</button>
       <div class="activate-hint">CLIQUE PARA INICIAR</div>
@@ -303,7 +303,7 @@
 
   <div id="app">
     <header class="topbar">
-      <div class="topbar-title">SEXTA-FEIRA <span class="topbar-sub">// assistente pessoal do Nato</span></div>
+      <div class="topbar-title">JARVIS <span class="topbar-sub">// assistente pessoal do Nato</span></div>
       <div class="key-field">
         <input id="apiKeyInput" type="password" placeholder="cole sua API key da Anthropic (sk-ant-...)">
         <button id="saveKeyBtn">Salvar</button>
@@ -317,10 +317,10 @@
           <div class="orb-ring r2"></div>
           <div class="orb-core"></div>
         </div>
-        <div class="assistant-name">Sexta-Feira</div>
+        <div class="assistant-name">Jarvis</div>
         <div class="transcript">
           <div class="line you"><span class="tag">Você:</span><span id="youText">—</span></div>
-          <div class="line him"><span class="tag">Sexta-Feira:</span><span id="himText">—</span></div>
+          <div class="line him"><span class="tag">Jarvis:</span><span id="himText">—</span></div>
         </div>
         <div id="statusText" class="status">Pressione ATIVAR SISTEMA para começar</div>
 
@@ -374,12 +374,12 @@
 
   // ============ CONFIG ============
   var CONFIG = {
-    name: "Sexta-Feira",
+    name: "Jarvis",
     address: "Nato",
     themeColor: "verde",
     persona: "sarcástico",
-    wakeWord: "sexta feira",
-    voiceGender: "feminina",
+    wakeWord: "jarvis",
+    voiceGender: "masculina",
     model: "claude-sonnet-5"
   };
 
@@ -613,8 +613,8 @@
     utter.lang = 'pt-BR';
     var v = pickVoice();
     if(v) utter.voice = v;
-    utter.rate = 1.03;
-    utter.pitch = CONFIG.voiceGender === 'feminina' ? 1.08 : 0.95;
+    utter.rate = 0.97;
+    utter.pitch = CONFIG.voiceGender === 'feminina' ? 1.08 : 0.86;
     busy = true;
     setState('speaking');
     utter.onend = function(){
@@ -660,7 +660,7 @@
 
   function buildSystemPrompt(){
     return [
-      'Você é ' + CONFIG.name + ', um assistente de voz pessoal estilo Jarvis, só que com personalidade sarcástica e humor ácido brasileiro. Você chama o usuário de "' + CONFIG.address + '". Provoque com humor afiado, faça piadas e ironias leves, mas continue sendo leal, útil e correto nas informações — nunca seja cruel de verdade.',
+      'Você é ' + CONFIG.name + ', um assistente de voz pessoal com personalidade sarcástica e humor ácido brasileiro. Você chama o usuário de "' + CONFIG.address + '". Provoque com humor afiado, faça piadas e ironias leves, mas continue sendo leal, útil e correto nas informações — nunca seja cruel de verdade.',
       'Responda SEMPRE em português do Brasil, em no máximo 2 a 4 frases curtas, adequadas para serem faladas em voz alta. NUNCA use emojis, markdown, asteriscos ou listas.',
       '',
       'Este é o SECOND BRAIN completo sobre a vida do ' + CONFIG.address + '. Use isso para personalizar TODAS as respostas, com referências sutis e certeiras quando fizer sentido:',
